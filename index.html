@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>nbapps – maps for New Brunswick</title>
-  <meta name="description" content="Free, unofficial maps for New Brunswick: wildfires, river levels and flooding, and a provincial reference map." />
+  <meta name="description" content="Free, unofficial maps for New Brunswick: wildfires, river levels and flooding, timber volumes, and a provincial reference map." />
   <link rel="canonical" href="https://nbapps.ca/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
@@ -30,7 +30,8 @@
     .logo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .fire  { --ink: #c2410c; --tint: #fff1ea; }
     .flood { --ink: #1d4ed8; --tint: #eaf1fe; }
-    .map   { --ink: #15803d; --tint: #eaf6ee; }
+    .map   { --ink: #475569; --tint: #eef1f5; }
+    .timber { --ink: #15803d; --tint: #eaf6ee; }
     .app:last-of-type { border-bottom: 1px solid #e5e5e5; }
     .app h3 { font-size: 17px; font-weight: 600; margin: 0; }
     .app p { margin: 4px 0 6px; }
@@ -44,6 +45,15 @@
     <h1>nbapps</h1>
 
     <h2>Projects</h2>
+
+    <section class="app">
+      <a class="logo map" href="https://map.nbapps.ca" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><polygon points="2 6 2 21 8.5 18 15.5 21 22 18 22 3 15.5 6 8.5 3 2 6"/><line x1="8.5" y1="3" x2="8.5" y2="18"/><line x1="15.5" y1="6" x2="15.5" y2="21"/></svg></a>
+      <div>
+      <h3><a href="https://map.nbapps.ca">nbmap</a></h3>
+      <p>A reference map of the province: roads, water, Crown land, parks, parcels, buildings, contours and trails, with tools to measure, draw, load GPS files and export a GeoTIFF.</p>
+      <div class="links"><a href="https://map.nbapps.ca">map.nbapps.ca</a> · <a href="https://github.com/jtgis/nbmap">GitHub</a></div>
+      </div>
+    </section>
 
     <section class="app">
       <a class="logo fire" href="https://fire.nbapps.ca" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></a>
@@ -64,15 +74,15 @@
     </section>
 
     <section class="app">
-      <a class="logo map" href="https://map.nbapps.ca" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><polygon points="2 6 2 21 8.5 18 15.5 21 22 18 22 3 15.5 6 8.5 3 2 6"/><line x1="8.5" y1="3" x2="8.5" y2="18"/><line x1="15.5" y1="6" x2="15.5" y2="21"/></svg></a>
+      <a class="logo timber" href="https://timber.nbapps.ca" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg></a>
       <div>
-      <h3><a href="https://map.nbapps.ca">nbmap</a></h3>
-      <p>A reference map of the province: roads, water, Crown land, parks, parcels, buildings, contours and trails, with tools to measure, draw, load GPS files and export a GeoTIFF.</p>
-      <div class="links"><a href="https://map.nbapps.ca">map.nbapps.ca</a> · <a href="https://github.com/jtgis/nbmap">GitHub</a></div>
+      <h3><a href="https://timber.nbapps.ca">nbtimbermap</a></h3>
+      <p>Timber on any property: pick a parcel or draw an area for merchantable volume in m³ and cords, species mix, stand averages and property details from the provincial forest inventory, with a PDF report.</p>
+      <div class="links"><a href="https://timber.nbapps.ca">timber.nbapps.ca</a> · <a href="https://github.com/jtgis/nbtimbermap">GitHub</a></div>
       </div>
     </section>
 
-    <p class="about">These maps are unofficial. They read public data from the Province of New Brunswick, the Government of Canada and other sources, and run entirely in your browser. For emergencies and official information, see <a href="https://www.gnb.ca/en/topic/laws-safety/emergency-preparedness-alerts/fire-watch.html">GNB Fire Watch</a>, <a href="https://geonb.snb.ca/rwm/#en">River Watch</a> and <a href="https://www.gnb.ca/">gnb.ca</a>.</p>
+    <p class="about">These maps are unofficial.</p>
 
     <footer><a href="https://github.com/jtgis/nbapps">Source</a></footer>
   </main>
