@@ -18,7 +18,7 @@ The landing page for nbapps.ca: one place that links to every free New Brunswick
 | App | Address | What it shows | Source |
 |-----|---------|---------------|--------|
 | nbfiremap | [fire.nbapps.ca](https://fire.nbapps.ca) | Live wildfires, smoke, fire weather, burn bans, history | [jtgis/nbfiremap](https://github.com/jtgis/nbfiremap) |
-| nbfloodmap | [flood.nbapps.ca](https://flood.nbapps.ca) | River levels, forecasts, flood risk, historical floods | [jtgis/flood](https://github.com/jtgis/flood) |
+| nbfloodmap | [flood.nbapps.ca](https://flood.nbapps.ca) | River levels, forecasts, flood risk, historical floods | [jtgis/nbfloodmap](https://github.com/jtgis/nbfloodmap) |
 | nbmap | [map.nbapps.ca](https://map.nbapps.ca) | Reference map: roads, water, Crown land, parcels, trails, tools | [jtgis/nbmap](https://github.com/jtgis/nbmap) |
 
 ## How it works
