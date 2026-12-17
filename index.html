@@ -8,7 +8,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>nbapps – maps for New Brunswick</title>
-  <meta name="description" content="Free, unofficial maps for New Brunswick: wildfires, river levels and flooding, and a provincial reference map." />
+  <meta name="description" content="Free, unofficial maps for New Brunswick: wildfires, river levels and flooding, timber volumes, and a provincial reference map." />
   <link rel="canonical" href="https://nbapps.ca/" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <style>
@@ -30,7 +30,8 @@
     .logo svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
     .fire  { --ink: #c2410c; --tint: #fff1ea; }
     .flood { --ink: #1d4ed8; --tint: #eaf1fe; }
-    .map   { --ink: #15803d; --tint: #eaf6ee; }
+    .map   { --ink: #475569; --tint: #eef1f5; }
+    .timber { --ink: #15803d; --tint: #eaf6ee; }
     .app:last-of-type { border-bottom: 1px solid #e5e5e5; }
     .app h3 { font-size: 17px; font-weight: 600; margin: 0; }
     .app p { margin: 4px 0 6px; }
@@ -60,6 +61,15 @@
       <h3><a href="https://flood.nbapps.ca">nbfloodmap</a></h3>
       <p>River levels at every River Watch station, coloured by flood risk, with observed and forecast water level charts and historical flood extents from 1973 to 2018.</p>
       <div class="links"><a href="https://flood.nbapps.ca">flood.nbapps.ca</a> · <a href="https://github.com/jtgis/nbfloodmap">GitHub</a></div>
+      </div>
+    </section>
+
+    <section class="app">
+      <a class="logo timber" href="https://timber.nbapps.ca" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 2 6 10h3l-4 6h5v6h4v-6h5l-4-6h3z"/></svg></a>
+      <div>
+      <h3><a href="https://timber.nbapps.ca">nbtimbermap</a></h3>
+      <p>Timber on any property: pick a parcel or draw an area for merchantable volume in m³ and cords, species mix, stand averages and property details from the provincial forest inventory, with a PDF report.</p>
+      <div class="links"><a href="https://timber.nbapps.ca">timber.nbapps.ca</a> · <a href="https://github.com/jtgis/nbtimbermap">GitHub</a></div>
       </div>
     </section>
 
