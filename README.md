@@ -11,7 +11,7 @@ The landing page for nbapps.ca: one place that links to every free New Brunswick
 ## Features
 
 - **One entry per app**, with what it shows, a link to the live map and a link to its source.
-- **Plain and light**: one column of text on a white page, no scripts, no web fonts and no images.
+- **Plain and light**: one column of text on a white page with a small line logo for each app. No scripts, web fonts or image files (the logos are inline SVG).
 
 ## Apps
 
@@ -45,7 +45,7 @@ python3 -m http.server 8000    # then open http://localhost:8000
 
 ### Adding an app
 
-1. Copy one `<section class="app">` block in `index.html` and change the name, description and links.
+1. Copy one `<section class="app">` block in `index.html` and change the name, description, links and logo. Logo colours are the `.fire`, `.flood` and `.map` classes in the `<style>` block; add one for a new app.
 2. Add a row to the **Apps** table above.
 
 ### Shared style and README format
