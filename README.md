@@ -10,9 +10,8 @@ The landing page for nbapps.ca: one place that links to every free New Brunswick
 
 ## Features
 
-- **One card per app**, with what it shows, a link to the live map and a link to its source.
-- **The shared nbapps.ca look**: Open Sans, the white wordmark and frosted panels used on every map.
-- **Works on phones**, with no scripts and nothing to load but one font.
+- **One entry per app**, with what it shows, a link to the live map and a link to its source.
+- **Plain and light**: one column of text on a white page, no scripts, no web fonts and no images.
 
 ## Apps
 
@@ -24,7 +23,7 @@ The landing page for nbapps.ca: one place that links to every free New Brunswick
 
 ## How it works
 
-A single static HTML page on GitHub Pages, with its styles inline and no JavaScript. Each app is a separate repository with its own GitHub Pages site on a subdomain of nbapps.ca.
+A single static HTML page on GitHub Pages, with its few styles inline and no JavaScript. Each app is a separate repository with its own GitHub Pages site on a subdomain of nbapps.ca.
 
 `fire.nbapps.ca` forwards to the fire map's own domain, [www.nbfiremap.ca](https://www.nbfiremap.ca), which is set up at the DNS provider, not in this repository.
 
@@ -47,13 +46,12 @@ python3 -m http.server 8000    # then open http://localhost:8000
 
 ### Adding an app
 
-1. Copy one `<article class="app">` block in `index.html` and change the name, address, description, tags and GitHub link.
-2. Give it a colour with `style="--c: ..."` (fire is red, flood is blue, map is green).
-3. Add a row to the **Apps** table above.
+1. Copy one `<section class="app">` block in `index.html` and change the name, description and links.
+2. Add a row to the **Apps** table above.
 
 ### Shared style and README format
 
-Every nbapps.ca app uses the same look: Open Sans, a white wordmark centred at the top, frosted white panels with 14–16 px corners and soft shadows, and a link back to nbapps.ca in its About, Help or Credits panel. The design tokens are the `:root` variables at the top of each app's stylesheet.
+Every nbapps.ca map uses the same look: Open Sans, a white wordmark centred at the top, frosted white panels with 14–16 px corners and soft shadows, and a link back to nbapps.ca in its About, Help or Credits panel. The design tokens are the `:root` variables at the top of each app's stylesheet.
 
 Every README uses this outline, in this order: title and one-line summary; **Live / Source / Part of nbapps.ca** line; disclaimer; Features; Data sources; How it works; Project structure; Running locally (with any maintenance notes); Acknowledgements; License.
 
