@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<!--
+  nbapps.ca — landing page for a set of free New Brunswick map apps.
+  Static page (GitHub Pages, no build step). Everything is in this file
+  apart from the fonts. To add an app, copy one <article class="app"> block.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>nbapps – Free maps for New Brunswick</title>
+  <meta name="description" content="Free, unofficial live maps for New Brunswick: wildfires, river levels and flooding, and a detailed provincial reference map." />
+  <link rel="canonical" href="https://nbapps.ca/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nbapps.ca/" />
+  <meta property="og:title" content="nbapps – Free maps for New Brunswick" />
+  <meta property="og:description" content="Live wildfire, flood and reference maps for New Brunswick." />
+  <meta property="og:locale" content="en_CA" />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" />
+
+  <style>
+    /* Same design tokens as fire.nbapps.ca, flood.nbapps.ca and map.nbapps.ca */
+    :root {
+      --text: #ffffff;
+      --text-2: rgba(255,255,255,.78);
+      --text-3: rgba(255,255,255,.56);
+      --glass: rgba(255,255,255,.10);
+      --glass-hover: rgba(255,255,255,.16);
+      --glass-border: rgba(255,255,255,.18);
+      --glass-blur: blur(20px) saturate(1.4);
+      --radius: 16px;
+      --shadow: 0 8px 32px rgba(0,0,0,.25);
+      --link: #93c5fd;
+      --fire: #ef4444; --flood: #3b82f6; --map: #22c55e;
+      --font: 'Open Sans', system-ui, -apple-system, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text);
+      font: 15px/1.55 var(--font); letter-spacing: .1px;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+      background:
+        radial-gradient(900px 500px at 15% 0%, rgba(239,68,68,.22), transparent 60%),
+        radial-gradient(800px 500px at 85% 10%, rgba(59,130,246,.25), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, rgba(34,197,94,.16), transparent 60%),
+        #0f172a;
+      background-attachment: fixed;
+    }
+    /* Faint contour lines behind everything */
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; opacity: .07; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600' fill='none' stroke='white' stroke-width='1.2'%3E%3Cpath d='M-50 120c80-60 160 40 260-10s170-90 260-20 140 40 180 0'/%3E%3Cpath d='M-50 170c90-50 170 40 260 0s160-80 250-10 150 40 190 10'/%3E%3Cpath d='M-50 220c90-40 170 40 270 10s150-70 240-10 150 40 190 20'/%3E%3Cpath d='M-50 380c70 40 150-50 250 0s180 80 260 20 140-40 190-10'/%3E%3Cpath d='M-50 430c80 30 160-50 260-5s170 70 250 20 140-30 190-5'/%3E%3Cpath d='M-50 480c80 30 170-40 270 0s160 60 240 20 140-20 190 0'/%3E%3Cellipse cx='420' cy='300' rx='60' ry='34'/%3E%3Cellipse cx='420' cy='300' rx='110' ry='62'/%3E%3Cellipse cx='130' cy='300' rx='40' ry='22'/%3E%3C/svg%3E");
+      background-size: 600px 600px;
+    }
+    a { color: var(--link); }
+    a:focus-visible, .btn:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(255,255,255,.5); border-radius: 10px; }
+
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-left)) 40px; }
+
+    /* Wordmark: the same as the logos on the maps */
+    header { text-align: center; padding: 56px 0 36px; }
+    .logo {
+      display: inline-flex; align-items: center; gap: 8px; margin: 0;
+      font: 500 56px/1 var(--font); letter-spacing: -0.02em; color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,.5), 0 2px 8px rgba(0,0,0,.3);
+    }
+    .logo svg { width: 44px; height: 44px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+    .tagline { margin: 14px auto 0; max-width: 640px; font-size: 17px; color: var(--text-2); }
+
+    /* App cards */
+    .apps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .app {
+      position: relative; display: flex; flex-direction: column;
+      background: var(--glass); border: 1px solid var(--glass-border); border-radius: var(--radius);
+      box-shadow: var(--shadow), 0 1px 0 rgba(255,255,255,.10) inset;
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      padding: 22px 22px 20px; transition: transform .25s ease, background .25s ease;
+    }
+    .app:hover { transform: translateY(-2px); background: var(--glass-hover); }
+    .app::before {   /* coloured top edge, one colour per app */
+      content: ""; position: absolute; left: 22px; right: 22px; top: -1px; height: 3px;
+      border-radius: 0 0 3px 3px; background: var(--c);
+    }
+    .app-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .app-icon {
+      flex: none; width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center; color: #fff;
+      background: color-mix(in srgb, var(--c) 30%, transparent);
+      border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+    }
+    .app h2 { margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+    .app .url { font-size: 13px; color: var(--text-3); }
+    .app p { margin: 0 0 12px; color: var(--text-2); }
+    .app ul { margin: 0 0 18px; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+    .app li {
+      font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: var(--text-2);
+    }
+    .actions { margin-top: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 12px;
+      font: 600 14px var(--font); text-decoration: none; color: #fff;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: color-mix(in srgb, var(--c) 75%, #0f172a); }
+    .btn-primary:hover { background: var(--c); }
+    .btn-ghost { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); }
+    .btn-ghost:hover { background: rgba(255,255,255,.16); }
+    .btn svg { width: 16px; height: 16px; }
+
+    /* About + footer */
+    .about {
+      margin: 28px 0 0; padding: 18px 22px; border-radius: var(--radius);
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10);
+      color: var(--text-2); font-size: 14px;
+    }
+    .about h3 { margin: 0 0 6px; font-size: 15px; color: var(--text); }
+    .about p { margin: 0 0 8px; }
+    .about p:last-child { margin: 0; }
+    footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--text-3); }
+
+    @media (max-width: 640px) {
+      header { padding: 36px 0 24px; }
+      .logo { font-size: 40px; gap: 6px; }
+      .logo svg { width: 32px; height: 32px; }
+      .tagline { font-size: 15px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .app, .btn { transition: none; }
+      .app:hover, .btn:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <div class="wrap">
+    <header>
+      <h1 class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 4.5v11L12 22l-9-4.5v-11z"/><path d="M3 6.5l9 4.5 9-4.5M12 11v11"/></svg>
+        <span>nbapps</span>
+      </h1>
+      <p class="tagline">Free, live maps for New Brunswick, built on open government data.</p>
+    </header>
+
+    <main class="apps">
+
+      <!-- Fire -->
+      <article class="app" style="--c: var(--fire)">
+        <div class="app-head">
+          <div class="app-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <h2>nbfiremap</h2>
+            <div class="url">fire.nbapps.ca</div>
+          </div>
+        </div>
+        <p>Live wildfire activity across New Brunswick. See every active fire and its status, satellite hotspots, smoke forecasts, fire danger and fire weather, burn restrictions and road conditions, with a history viewer to look back at past days.</p>
+        <ul>
+          <li>Active fires</li><li>Smoke forecasts</li><li>Fire weather</li><li>Burn bans</li><li>History</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://fire.nbapps.ca">Open map
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/jtgis/nbfiremap" aria-label="nbfiremap source code on GitHub">
+            <svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </article>
+
+      <!-- Flood -->
+      <article class="app" style="--c: var(--flood)">
+        <div class="app-head">
+          <div class="app-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2C8 7 4 10 4 14a8 8 0 0 0 16 0c0-4-4-7-8-12z"/></svg>
+          </div>
+          <div>
+            <h2>nbfloodmap</h2>
+            <div class="url">flood.nbapps.ca</div>
+          </div>
+        </div>
+        <p>Real-time river levels for New Brunswick. Every River Watch station is coloured by its flood risk, with charts of observed and forecast water levels, and the 1973 to 2018 historical flood extents you can switch on.</p>
+        <ul>
+          <li>River levels</li><li>Forecasts</li><li>Flood risk</li><li>Historical floods</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://flood.nbapps.ca">Open map
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/jtgis/flood" aria-label="nbfloodmap source code on GitHub">
+            <svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </article>
+
+      <!-- Map -->
+      <article class="app" style="--c: var(--map)">
+        <div class="app-head">
+          <div class="app-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+          </div>
+          <div>
+            <h2>nbmap</h2>
+            <div class="url">map.nbapps.ca</div>
+          </div>
+        </div>
+        <p>A detailed reference map of the province: roads, rivers and lakes, Crown land, parks, parcels, buildings, contours and hiking trails. Measure distances and areas, draw, load your own GPS files and export a GeoTIFF for Avenza.</p>
+        <ul>
+          <li>Crown land</li><li>Parcels</li><li>Trails</li><li>Measure &amp; draw</li><li>GeoTIFF export</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://map.nbapps.ca">Open map
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://github.com/jtgis/nbmap" aria-label="nbmap source code on GitHub">
+            <svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+        </div>
+      </article>
+
+    </main>
+
+    <section class="about">
+      <h3>About these maps</h3>
+      <p>Each map pulls open data straight from the Province of New Brunswick, the Government of Canada and other public sources, and runs entirely in your browser. They are free and unofficial, and their code is public on GitHub.</p>
+      <p>For emergencies and official information, check <a href="https://www.gnb.ca/en/topic/laws-safety/emergency-preparedness-alerts/fire-watch.html">GNB Fire Watch</a>, <a href="https://geonb.snb.ca/rwm/#en">GeoNB River Watch</a> and <a href="https://www.gnb.ca/">gnb.ca</a>.</p>
+    </section>
+
+    <footer>
+      nbapps.ca · <a href="https://github.com/jtgis/nbapps">source on GitHub</a>
+    </footer>
+  </div>
+</body>
+</html>
