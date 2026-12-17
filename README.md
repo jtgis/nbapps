@@ -31,7 +31,7 @@ A single static HTML page on GitHub Pages, with its few styles inline and no Jav
 
 ```
 ├── index.html     # the whole page (markup and styles)
-├── favicon.svg    # tab icon
+├── favicon.svg    # tab icon: New Brunswick outline (black, white in dark mode)
 └── LICENSE
 ```
 
